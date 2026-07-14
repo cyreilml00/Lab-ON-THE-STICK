@@ -1,0 +1,101 @@
+       Configuration Architecture Router AND-A-STICK
+
+SW1-ORANGE
+
+Vlan 2
+name DG 
+exit
+Vlan 3
+name DSI
+exit 
+
+Interface fa0/1
+switchport trunk allowed vlan 2-3
+switchport mode trunk
+exit
+
+vtp domain formation
+vtp mode client
+vtp version 2
+vtp password Cisco
+
+Interface fa0/2
+switchport access vlan 2
+switchport mode access
+exit
+Interface fa0/3
+switchport access vlan 3
+switchport mode access
+
+R1
+interface fa0/0
+no shutdown
+interface fa0/0.2
+encapsulation dot1Q 2
+ip address 172.31.2.1 255.255.255.192
+no shutdown
+interface fa0/0.3
+encapsulation dot1Q 3
+ip address 172.31.4.1 255.255.255.224
+no shutdown
+exit
+
+Interface fa0/1
+no shutdown
+ip address 192.168.0.1 255.255.255.252
+
+R2
+
+Interface fa0/0
+no shutdown
+interface fa0/0.4
+encapsulation dot1q 4
+ip address 172.16.0.1 255.255.255.128
+no shutdown
+interface fa0/0.5
+encapsulation dot1q 5
+ip address 172.16.10.1 255.255.255.240
+no shutdown
+exit 
+
+Interface fa0/1
+no shutdown
+ip address 192.168.0.2 255.255.255.252
+
+SW2-MANGUE
+vlan 4
+name DRH
+exit
+vlan 5
+name DF
+exit
+interface fa0/1
+switchport trunk allowed vlan 4-5
+switchport mode trunk
+exit
+vtp domain formation 
+vtp mode client
+vtp version 2
+vtp password cisco
+
+interface fa0/2
+switchport access vlan 4
+switchport mode access
+exit
+interface fa0/3
+switchport access vlan 5
+switchport mode access
+
+Creation des routes
+R1
+ip route 172.31.1.0 255.255.255.224 192.168.0.2
+ip route 172.31.4.0 255.255.255.240 192.168.0.2
+
+R2
+ip route 172.16.0.0 255.255.255.128 192.168.0.1
+ip route 172.16.2.0 255.255.255.192 192.168.0.1
+
+
+
+ 
+
